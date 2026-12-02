@@ -1,16 +1,17 @@
 #include <string>
 using namespace std;
 //Character
-struct Character {
+class Character {
+public:
     string name;
-   // int level;
+    int level;
     int hp;
     int maxHp;
     int Mp;
     int maxMp;
-   // int xp;
-   // int xpToNextLevel;
-   // int gold;
+    int xp;
+    int xpToNextLevel;
+    int gold;
     int Move_1;
     int Move_2;
     int Move_3;
@@ -20,7 +21,10 @@ struct Character {
 int randomInt(int min, int max);
 
 //Checking
-Character createCharacter(const std::string& name, int hp, int attack, int defense);
+Character createCharacter(const std::string& name, int hp, int mp);
+
+// OLD (attack/defense version)
+// Character createCharacter(const std::string& name, int hp, int attack, int defense);
 bool isAlive(const Character& c);
 void printStats(const Character& c);
 

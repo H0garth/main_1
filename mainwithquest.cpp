@@ -1,4 +1,4 @@
-#include <iostream>
+/* #include <iostream>
 #include <random>
 #include <chrono>
 #include <thread>
@@ -24,6 +24,10 @@ Character createCharacter(const string& name, int hp, int mp) {
     c.xp = 0;
     c.xpToNextLevel = 100;
     c.gold = 0;
+    c.Move_1 = 0;
+    c.Move_2 = 1;
+    c.Move_3 = 2;
+    c.Move_4 = 3;
     return c;
 }
 
@@ -72,7 +76,7 @@ int main()
     startQuest1(); // Call the first quest function
 
     return 0;
-}
+} */
 
 
 
