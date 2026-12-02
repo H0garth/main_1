@@ -3,6 +3,7 @@
 #include <chrono>
 #include <thread>
 #include "rpg.hpp"
+#include "Moves.hpp"
 using namespace std;
 
 int randomInt(int min, int max) {
@@ -12,14 +13,14 @@ int randomInt(int min, int max) {
 }
 
 
-Character createCharacter(const string& name, int hp, int attack, int defense) {
+Character createCharacter(const string& name, int hp, int mp) {
     Character c;
     c.name = name;
     c.level = 1;
     c.hp = hp;
     c.maxHp = hp;
-    c.attack = attack;
-    c.defense = defense;
+    c.Mp = mp;
+    c.maxMp = mp;
     c.xp = 0;
     c.xpToNextLevel = 100;
     c.gold = 0;
@@ -34,8 +35,7 @@ void printStats(const Character& c) {
     cout << "=== " << c.name << " ===" << endl;
     cout << "Level: " << c.level << endl;
     cout << "HP:    " << c.hp << "/" << c.maxHp << endl;
-    cout << "ATK:   " << c.attack << endl;
-    cout << "DEF:   " << c.defense << endl;
+    cout << "Mp:    " << c.Mp << "/" << c.maxMp << endl;
     cout << "XP:    " << c.xp << "/" << c.xpToNextLevel << endl;
     cout << "Gold:  " << c.gold << endl;
 }

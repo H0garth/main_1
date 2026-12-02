@@ -3,14 +3,18 @@ using namespace std;
 //Character
 struct Character {
     string name;
-    int level;
+   // int level;
     int hp;
     int maxHp;
-    int attack;
-    int defense;
-    int xp;
-    int xpToNextLevel;
-    int gold;
+    int Mp;
+    int maxMp;
+   // int xp;
+   // int xpToNextLevel;
+   // int gold;
+    int Move_1;
+    int Move_2;
+    int Move_3;
+    int Move_4;
 };
 //RNG
 int randomInt(int min, int max);
