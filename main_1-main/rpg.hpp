@@ -1,0 +1,40 @@
+#ifndef RPG_HPP
+#define RPG_HPP
+
+#include <string>
+using namespace std;
+//Character
+class Character {
+public:
+    string name;
+    int level;
+    int hp;
+    int maxHp;
+    int Mp;
+    int maxMp;
+    int xp;
+    int xpToNextLevel;
+    int gold;
+    int Move_1;
+    int Move_2;
+    int Move_3;
+    int Move_4;
+};
+//RNG
+int randomInt(int min, int max);
+
+//Checking
+Character createCharacter(const std::string& name, int hp, int mp);
+
+// OLD (attack/defense version)
+// Character createCharacter(const std::string& name, int hp, int attack, int defense);
+bool isAlive(const Character& c);
+void printStats(const Character& c);
+
+
+//Levels
+
+bool gainXp(Character& c, int amount);
+void levelUp(Character& c);
+
+#endif // RPG_HPP
