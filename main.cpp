@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <random>
 #include <chrono>
 #include <thread>
@@ -19,6 +20,22 @@ int randomInt(int min, int max) {
 void printWithDelay(const string& message) {
     cout << message << endl;
     this_thread::sleep_for(chrono::seconds(3));
+}
+
+int loadQuestProgress() {
+    ifstream saveFile("save.txt");
+    int questProgress = 0;
+    if (saveFile >> questProgress && questProgress >= 0) {
+        return questProgress;
+    }
+    return 0;
+}
+
+void saveQuestProgress(int questProgress) {
+    ofstream saveFile("save.txt");
+    if (saveFile) {
+        saveFile << questProgress << endl;
+    }
 }
 
 // ---------- character ----------
@@ -78,7 +95,7 @@ bool gainXp(Character& c, int amount) {
 
 // ---------- quests ----------
 
-void startQuest1(Character& player) {
+void startQuest1(Character& player, int& questProgress) {
     printWithDelay("NAME arises from their slumber and ventures out into the forest where the path towards PLACENAME begins.");
     printWithDelay("The path winds and bends when suddenly NAME trips and falls, feeling a net hoist them up into the air.");
     printWithDelay("As PLACENAME cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the ...");   // <-- keep your original full line here
@@ -93,6 +110,8 @@ void startQuest1(Character& player) {
             cout << "The wind has been taken from the goblins and PLACENAME has emerged victorious." << endl;
             cout << "The forest still calls out your name. Continue forward brave traveller!" << endl;
             cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
+            questProgress = 1;
+            saveQuestProgress(questProgress);
             // gainXp(player, 50);          // quest reward goes here
             // startQuest2(player);         // uncomment once quest 2 is written
         }
@@ -145,7 +164,12 @@ int main() {
     Character player = createCharacter(playerName, 100, 50);
 
     printWithDelay("Loading...");
-    startQuest1(player);
+    int questProgress = loadQuestProgress();
+    if (questProgress < 1) {
+        startQuest1(player, questProgress);
+    } else {
+        cout << "QUEST 1 - Goblin Ambush is already complete." << endl;
+    }
 
     return 0;
 }
