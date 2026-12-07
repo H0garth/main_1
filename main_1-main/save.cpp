@@ -23,7 +23,8 @@ bool saveGame(const Character& character, const string& filename) {
            << character.Move_3 << ' '
            << character.Move_4 << '\n';
 
-    return true;
+    output.close();
+    return output.good();
 }
 
 bool loadGame(Character& character, const string& filename) {
@@ -46,15 +47,26 @@ bool loadGame(Character& character, const string& filename) {
     }
 
     // Move slots are optional for save files written by older builds.
-    input >> savedCharacter.Move_1
-          >> savedCharacter.Move_2
-          >> savedCharacter.Move_3
-          >> savedCharacter.Move_4;
-    if (input.fail()) {
+    input >> ws;
+    if (input.eof()) {
         savedCharacter.Move_1 = 0;
         savedCharacter.Move_2 = 1;
         savedCharacter.Move_3 = 2;
         savedCharacter.Move_4 = 3;
+    } else {
+        input >> savedCharacter.Move_1
+              >> savedCharacter.Move_2
+              >> savedCharacter.Move_3
+              >> savedCharacter.Move_4;
+
+        if (input.fail() && input.eof()) {
+            savedCharacter.Move_1 = 0;
+            savedCharacter.Move_2 = 1;
+            savedCharacter.Move_3 = 2;
+            savedCharacter.Move_4 = 3;
+        } else if (input.fail()) {
+            return false;
+        }
     }
 
     character = savedCharacter;

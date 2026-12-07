@@ -1,12 +1,15 @@
+
 #include <iostream>
-#include <fstream>
 #include <random>
 #include <chrono>
 #include <thread>
+#include <fstream>
+#include <filesystem>
 #include "rpg.hpp"
 #include "Moves.hpp"
 #include "Enemy.hpp"
 #include "combat.hpp"
+#include "save.h"
 using namespace std;
 
 // ---------- helpers ----------
@@ -19,23 +22,7 @@ int randomInt(int min, int max) {
 
 void printWithDelay(const string& message) {
     cout << message << endl;
-    this_thread::sleep_for(chrono::seconds(3));
-}
-
-int loadQuestProgress() {
-    ifstream saveFile("save.txt");
-    int questProgress = 0;
-    if (saveFile >> questProgress && questProgress >= 0) {
-        return questProgress;
-    }
-    return 0;
-}
-
-void saveQuestProgress(int questProgress) {
-    ofstream saveFile("save.txt");
-    if (saveFile) {
-        saveFile << questProgress << endl;
-    }
+    this_thread::sleep_for(chrono::seconds(5));
 }
 
 // ---------- character ----------
@@ -55,6 +42,7 @@ Character createCharacter(const string& name, int hp, int mp) {
     c.Move_2 = 1;
     c.Move_3 = 2;
     c.Move_4 = 3;
+    c.questProgress = 0;
     return c;
 }
 
@@ -95,10 +83,21 @@ bool gainXp(Character& c, int amount) {
 
 // ---------- quests ----------
 
-void startQuest1(Character& player, int& questProgress) {
-    printWithDelay("NAME arises from their slumber and ventures out into the forest where the path towards PLACENAME begins.");
-    printWithDelay("The path winds and bends when suddenly NAME trips and falls, feeling a net hoist them up into the air.");
-    printWithDelay("As PLACENAME cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the ...");   // <-- keep your original full line here
+void startQuest1(Character& player) {
+    if (player.questProgress >= 3) {
+        cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
+        return;
+    }
+
+    if (player.questProgress == 0) {
+        printWithDelay(player.name + " arises from their slumber and ventures out into the forest where the path towards PLACENAME begins.");
+        printWithDelay("The path winds and bends when suddenly " + player.name + " trips and falls, feeling a net hoist them up into the air.");
+        printWithDelay("As " + player.name + " cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the ...");
+        player.questProgress = 1;
+        if (!saveGame(player)) {
+            cout << "Could not save quest progress." << endl;
+        }
+    }
 
     char retry;
     do {
@@ -110,8 +109,10 @@ void startQuest1(Character& player, int& questProgress) {
             cout << "The wind has been taken from the goblins and PLACENAME has emerged victorious." << endl;
             cout << "The forest still calls out your name. Continue forward brave traveller!" << endl;
             cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
-            questProgress = 1;
-            saveQuestProgress(questProgress);
+            player.questProgress = 3;
+            if (!saveGame(player)) {
+                cout << "Could not save quest progress." << endl;
+            }
             // gainXp(player, 50);          // quest reward goes here
             // startQuest2(player);         // uncomment once quest 2 is written
         }
@@ -121,6 +122,13 @@ void startQuest1(Character& player, int& questProgress) {
             }
             cout << "Retry? (Y/N)" << endl;
             cin >> retry;
+            if (!cin) {
+                cin.clear();
+                if (cin.eof()) {
+                    cout << "Input closed. Ending the quest." << endl;
+                    break;
+                }
+            }
             if (retry == 'Y' || retry == 'y') {
                 player.hp = player.maxHp;   // a retry starts at full health
             }
@@ -137,8 +145,15 @@ void startQuest2() {
 // ---------- main ----------
 
 int main() {
-    if (!loadMoves()) {
-        cout << "Could not load moves.txt" << endl;
+    namespace fs = filesystem;
+
+    fs::path movesFile = fs::current_path() / "moves.txt";
+    if (!fs::exists(movesFile)) {
+        movesFile = fs::absolute("moves.txt");
+    }
+
+    if (!loadMoves(movesFile.string())) {
+        cout << "Could not find moves.txt." << endl;
         return 1;
     }
 
@@ -146,30 +161,55 @@ int main() {
 
     cout << "Welcome to Marc's Magic Adventure!" << endl;
 
+    Character player;
+    bool loadedSave = false;
+
     do {
-        cout << "If you are ready, type 1 to Start." << endl;
+        cout << "1) New game" << endl;
+        cout << "2) Load saved game" << endl;
         cin >> start;
 
-        if (start != 1) {
+        if (!cin) {
+            if (cin.eof()) {
+                cout << "Input closed. Exiting." << endl;
+                return 0;
+            }
             cin.clear();                 // recovers if letters were typed
             cin.ignore(1000, '\n');
             cout << "Invalid choice. Please try again." << endl;
+            continue;
         }
-    } while (start != 1);
 
-    string playerName;
-    cout << "Enter your name: ";
-    cin >> playerName;
+        if (start == 2) {
+            loadedSave = loadGame(player);
+            if (!loadedSave) {
+                cout << "No valid character.txt save was found." << endl;
+                cout << "Please choose 1 to start a new game." << endl;
+            }
+        }
+    } while (start != 1 && start != 2);
 
-    Character player = createCharacter(playerName, 100, 50);
+    if (start == 1) {
+        string playerName;
+        cout << "Enter your name: ";
+        cin >> playerName;
+        if (!cin) {
+            cout << "Input closed. Exiting." << endl;
+            return 0;
+        }
+
+        player = createCharacter(playerName, 100, 50);
+        if (!saveGame(player)) {
+            cout << "Could not create character.txt." << endl;
+        } else {
+            cout << "New save created: character.txt" << endl;
+        }
+    } else if (!loadedSave) {
+        return 0;
+    }
 
     printWithDelay("Loading...");
-    int questProgress = loadQuestProgress();
-    if (questProgress < 1) {
-        startQuest1(player, questProgress);
-    } else {
-        cout << "QUEST 1 - Goblin Ambush is already complete." << endl;
-    }
+    startQuest1(player);
 
     return 0;
 }

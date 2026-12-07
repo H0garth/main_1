@@ -21,9 +21,11 @@ bool saveGame(const Character& character, const string& filename) {
            << character.Move_1 << ' '
            << character.Move_2 << ' '
            << character.Move_3 << ' '
-           << character.Move_4 << '\n';
+           << character.Move_4 << ' '
+           << character.questProgress << '\n';
 
-    return true;
+    output.close();
+    return output.good();
 }
 
 bool loadGame(Character& character, const string& filename) {
@@ -45,16 +47,31 @@ bool loadGame(Character& character, const string& filename) {
         return false;
     }
 
-    // Move slots are optional for save files written by older builds.
-    input >> savedCharacter.Move_1
-          >> savedCharacter.Move_2
-          >> savedCharacter.Move_3
-          >> savedCharacter.Move_4;
-    if (input.fail()) {
+    savedCharacter.questProgress = 0;
+
+    // Move slots and quest progress are optional for older save files.
+    input >> ws;
+    if (input.eof()) {
         savedCharacter.Move_1 = 0;
         savedCharacter.Move_2 = 1;
         savedCharacter.Move_3 = 2;
         savedCharacter.Move_4 = 3;
+    } else {
+        input >> savedCharacter.Move_1
+              >> savedCharacter.Move_2
+              >> savedCharacter.Move_3
+              >> savedCharacter.Move_4;
+        if (input.fail()) {
+            return false;
+        }
+
+        input >> ws;
+        if (!input.eof()) {
+            input >> savedCharacter.questProgress;
+            if (input.fail()) {
+                savedCharacter.questProgress = 0;
+            }
+        }
     }
 
     character = savedCharacter;

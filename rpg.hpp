@@ -1,3 +1,5 @@
+#pragma once
+
 #include <string>
 using namespace std;
 //Character
@@ -16,6 +18,7 @@ public:
     int Move_2;
     int Move_3;
     int Move_4;
+    int questProgress;
 };
 //RNG
 int randomInt(int min, int max);

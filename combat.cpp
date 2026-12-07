@@ -68,6 +68,14 @@ bool fight(Character& player, Enemy& enemy) {
         int choice;
         cin >> choice;
         if (!cin) {                        // the player typed letters instead of a number
+            if (cin.eof()) {
+                cout << "Input closed. Returning to the quest menu." << endl;
+                return false;
+            }
+            if (cin.eof()) {
+                cout << "Input closed. Returning to the quest menu." << endl;
+                return false;
+            }
             cin.clear();
             cin.ignore(1000, '\n');
             choice = 0;                    // falls into the default case below
