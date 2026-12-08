@@ -8,8 +8,6 @@ void printWithDelay(const string& message) {
     this_thread::sleep_for(chrono::seconds(5));
 }
 
-void startQuest3(Character& player);
-
 // ---------- quest 2 progression ----------
 void LeftForest(Character& player){
         printWithDelay(player.name + " ventures Left, and follows the light deep within the cave. A lit tourch reveals a stronghold door which appears before " + player.name);
@@ -21,7 +19,7 @@ void LeftForest(Character& player){
         printWithDelay("QUEST 2 BATTLE - STONE GOLEMS - START!");
         Enemy Golem = makeGolem();
          if (fight(player, Golem)) {
-            
+            startQuest3(player); // start quest 3
             player.questProgress = 3;
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
@@ -33,7 +31,7 @@ void LeftForest(Character& player){
         }
         else {
             if (!isAlive(player)) {
-                cout << "The Golems have proven to be too much for " << player.name << " and they have been defeated." << endl;
+                cout << "The Golems have proven to be too much for " << player.name << "and they have been defeated." << endl;
             }
             cout << "Retry? (Y/N)" << endl;
             cin >> retry;
@@ -64,7 +62,7 @@ void RightForest(Character& player){
         cout << "QUEST 2 BATTLE - FURIOUS PIXIE - START!"<< endl;
         Enemy pixie = makePixie();
         if (fight(player, pixie)) {
-            
+            startQuest3(player);
             player.questProgress = 5;
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
