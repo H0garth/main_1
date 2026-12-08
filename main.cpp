@@ -4,12 +4,15 @@
 #include <thread>
 #include <fstream>
 #include <filesystem>
+#include <limits>
 #include <vector>
 #include "rpg.hpp"
 #include "Moves.hpp"
 #include "Enemy.hpp"
 #include "combat.hpp"
 #include "save.h"
+#include "shop.hpp"
+#include "cave.hpp"
 #include "quest.h"
 using namespace std;
 
@@ -104,6 +107,54 @@ bool gainXp(Character& c, int amount) {
     return leveledUp;
 }
 
+void finishQuest3(Character& player);
+
+void town(Character& player) {
+    const vector<string> dialogues = {
+        "The town square is full of people going about their business.",
+        "A big windmill looms over the town, adorned with lovely flowers at its base.",
+        "You hear music coming from the inn and laughter from the public house.",
+        "You see a chimpanzee in a cage with the sign 'Magic Chimp' above it.",
+        "A wise old man offers you two sweets, one red and one blue."
+    };
+
+    int choice = 0;
+    while (true) {
+        cout << "\nYou have arrived in town. What would you like to do?" << endl
+             << "1) Shop" << endl
+             << "2) Look around" << endl
+             << "3) Go off to the cave" << endl
+             << "4) Continue on your quest" << endl
+             << "> ";
+
+        if (!(cin >> choice)) {
+            if (cin.eof()) {
+                cout << "Input closed. Leaving town." << endl;
+                return;
+            }
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter a number 1-4." << endl;
+            continue;
+        }
+
+        if (choice == 1) {
+            runShop(player);
+        } else if (choice == 2) {
+            cout << "You look around town." << endl;
+            cout << dialogues[randomInt(0, static_cast<int>(dialogues.size()) - 1)]
+                 << endl;
+        } else if (choice == 3) {
+            runCave(player);
+        } else if (choice == 4) {
+            finishQuest3(player);
+            return;
+        } else {
+            cout << "Invalid option." << endl;
+        }
+    }
+}
+
 // ---------- quests ----------
 
 void startQuest5(Character& player){
@@ -142,7 +193,7 @@ void startQuest3(Character& player){
     printWithDelay("The forest still calls out your name. Continue forward brave traveller!");
     printWithDelay("QUEST 2 - {PIXIE/GOLEM} BATTLE COMPLETE");
     printWithDelay("NAME finds a portal appearing below their feet, sucking them in through a vortex of time! ");
-    // transport them to the town here! 
+    town(player);
 
 }
 
