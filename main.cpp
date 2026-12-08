@@ -13,6 +13,7 @@
 #include "combat.hpp"
 #include "save.h"
 #include "shop.hpp"
+#include "cave.hpp"
 #include "quest.h"
 using namespace std;
 
@@ -147,7 +148,7 @@ void town(Character& player) {
 
             cout << dialogues[randomInt(0, 2)] << endl;
         } else if (choice == 3) {
-            cout << "The cave is not available yet." << endl;
+            runCave(player);
         } else if (choice == 4) {
             cout << "You continue on your quest." << endl;
             return;
