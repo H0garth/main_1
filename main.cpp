@@ -4,12 +4,15 @@
 #include <thread>
 #include <fstream>
 #include <filesystem>
+#include <limits>
 #include <vector>
 #include "rpg.hpp"
+#include "constant.hpp"
 #include "Moves.hpp"
 #include "Enemy.hpp"
 #include "combat.hpp"
 #include "save.h"
+#include "shop.hpp"
 using namespace std;
 
 // ---------- helpers ----------
@@ -42,7 +45,10 @@ Character createCharacter(const string& className, int hp, int mp,
     c.defence = defence;
     c.xp = 0;
     c.xpToNextLevel = 100;
-    c.gold = 0;
+    c.gold = STARTING_GOLD;
+    c.hpPotions = 0;
+    c.mpPotions = 0;
+    c.xpPotions = 0;
     c.Move_1 = 0;
     c.Move_2 = 1;
     c.Move_3 = 2;
@@ -78,7 +84,10 @@ void printStats(const Character& c) {
          << "Magic attack: x" << c.magic_attack << endl
          << "Defence:      x" << c.defence << endl
          << "XP:    " << c.xp << "/" << c.xpToNextLevel << endl
-         << "Gold:  " << c.gold << endl;
+         << "Gold:  " << c.gold << endl
+         << "HP Potions: " << c.hpPotions << endl
+         << "MP Potions: " << c.mpPotions << endl
+         << "XP Potions: " << c.xpPotions << endl;
 }
 
 // ---------- levels ----------
@@ -105,9 +114,52 @@ bool gainXp(Character& c, int amount) {
 
 // ---------- quests ----------
 
+void town(Character& player) {
+    int choice = 0;
+    while (true) {
+        cout << "\nYou have arrived in town. What would you like to do?" << endl
+             << "1) Shop" << endl
+             << "2) Look around" << endl
+             << "3) Go off to the cave" << endl
+             << "4) Continue on your quest" << endl
+             << "> ";
+
+        if (!(cin >> choice)) {
+            if (cin.eof()) {
+                cout << "Input closed. Leaving town." << endl;
+                return;
+            }
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please enter a number 1-4." << endl;
+            continue;
+        }
+
+        if (choice == 1) {
+            runShop(player);
+        } else if (choice == 2) {
+            const vector<string> dialogues = {
+                "The town square is bustling with people.",
+                "A merchant waves as you pass by.",
+                "You hear music coming from the inn."
+            };
+
+             cout << dialogues[randomInt(0, 2)] << endl;
+        } else if (choice == 3) {
+            cout << "The cave is not available yet." << endl;
+        } else if (choice == 4) {
+            cout << "You continue on your quest." << endl;
+            return;
+        } else {
+            cout << "Invalid option." << endl;
+        }
+    }
+}
+
 void startQuest1(Character& player) {
     if (player.questProgress >= 3) {
         cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
+        town(player);
         return;
     }
 
@@ -156,6 +208,10 @@ void startQuest1(Character& player) {
             }
         }
     } while (retry == 'Y' || retry == 'y');
+
+    if (player.questProgress >= 3) {
+        town(player);
+    }
 }
 
 /*

@@ -6,6 +6,7 @@ using namespace std;
 class Character {
 public:
     string name;
+    string className;
     int level;
     int hp;
     int maxHp;
@@ -17,6 +18,9 @@ public:
     int xp;
     int xpToNextLevel;
     int gold;
+    int hpPotions;
+    int mpPotions;
+    int xpPotions;
     int Move_1;
     int Move_2;
     int Move_3;
