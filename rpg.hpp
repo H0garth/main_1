@@ -11,6 +11,9 @@ public:
     int maxHp;
     int Mp;
     int maxMp;
+    double attack; //physical attack multiplier
+    double magic_attack; //magical attack multiplier
+    double defence; //defense multiplier
     int xp;
     int xpToNextLevel;
     int gold;

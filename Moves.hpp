@@ -10,6 +10,7 @@ public:
     int damage;
     int cost;
     int defense;
+    int isMagic;  // 0 for physical, 1 for magical
 };
 
 bool loadMoves(const string& filename = "moves.txt");

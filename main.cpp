@@ -1,10 +1,10 @@
-
 #include <iostream>
 #include <random>
 #include <chrono>
 #include <thread>
 #include <fstream>
 #include <filesystem>
+#include <vector>
 #include "rpg.hpp"
 #include "Moves.hpp"
 #include "Enemy.hpp"
@@ -27,14 +27,19 @@ void printWithDelay(const string& message) {
 
 // ---------- character ----------
 
-Character createCharacter(const string& name, int hp, int mp) {
+Character createCharacter(const string& className, int hp, int mp,
+                          double attack, double magic_attack, double defence) {
     Character c;
-    c.name = name;
+    c.name = "";
+    c.className = className;
     c.level = 1;
     c.hp = hp;
     c.maxHp = hp;
     c.Mp = mp;
     c.maxMp = mp;
+    c.attack = attack;
+    c.magic_attack = magic_attack;
+    c.defence = defence;
     c.xp = 0;
     c.xpToNextLevel = 100;
     c.gold = 0;
@@ -46,15 +51,32 @@ Character createCharacter(const string& name, int hp, int mp) {
     return c;
 }
 
+// The classes the player can pick from. Change the numbers here to balance them.
+vector<Character> getClasses() {
+    //                                 name       hp   mp  atk  magic  def
+    Character fighter = createCharacter("Fighter", 130, 30, 1.0, 0.5, 1.5);
+    Character rogue   = createCharacter("Rogue",   100, 50, 1.5, 1.0, 0.5);
+    Character mage    = createCharacter("Mage",     70, 80, 0.5, 1.5, 1.0);
+
+    // the mage swaps Heavy strike for Fireball
+    mage.Move_3 = 3;    // Deflecting blow
+    mage.Move_4 = 4;    // Fireball
+
+    return { fighter, rogue, mage };
+}
+
 bool isAlive(const Character& c) {
     return c.hp > 0;
 }
 
 void printStats(const Character& c) {
-    cout << "=== " << c.name << " ===" << endl
+    cout << "=== " << c.name << " the " << c.className << " ===" << endl
          << "Level: " << c.level << endl
          << "HP:    " << c.hp << "/" << c.maxHp << endl
          << "MP:    " << c.Mp << "/" << c.maxMp << endl
+         << "Attack:       x" << c.attack << endl
+         << "Magic attack: x" << c.magic_attack << endl
+         << "Defence:      x" << c.defence << endl
          << "XP:    " << c.xp << "/" << c.xpToNextLevel << endl
          << "Gold:  " << c.gold << endl;
 }
@@ -185,6 +207,7 @@ int main() {
             if (!loadedSave) {
                 cout << "No valid character.txt save was found." << endl;
                 cout << "Please choose 1 to start a new game." << endl;
+                start = 0;               // stay in the menu
             }
         }
     } while (start != 1 && start != 2);
@@ -198,7 +221,42 @@ int main() {
             return 0;
         }
 
-        player = createCharacter(playerName, 100, 50);
+        vector<Character> classes = getClasses();
+        int classCount = (int)classes.size();
+        int choice = 0;
+
+        do {
+            cout << endl << "Choose your class:" << endl;
+            for (int i = 0; i < classCount; i++) {
+                const Character& c = classes[i];
+                cout << i + 1 << ") " << c.className
+                     << " (HP " << c.maxHp
+                     << ", MP " << c.maxMp
+                     << ", attack x" << c.attack
+                     << ", magic x" << c.magic_attack
+                     << ", defence x" << c.defence << ")" << endl;
+            }
+            cout << "> ";
+            cin >> choice;
+
+            if (!cin) {
+                if (cin.eof()) {
+                    cout << "Input closed. Exiting." << endl;
+                    return 0;
+                }
+                cin.clear();
+                cin.ignore(1000, '\n');
+                choice = 0;
+            }
+            if (choice < 1 || choice > classCount) {
+                cout << "Invalid choice. Please try again." << endl;
+            }
+        } while (choice < 1 || choice > classCount);
+
+        player = classes[choice - 1];    // copy the chosen class
+        player.name = playerName;
+        printStats(player);
+
         if (!saveGame(player)) {
             cout << "Could not create character.txt." << endl;
         } else {
