@@ -124,6 +124,13 @@ void town(Character& player) {
         "You walk down the Wizard's Alley and see the young apprentices smoking pipes behind the shops. You wonder if they are allowed to do that. Just then their headmaster appears and shoots a fireball at them. They scatter and run away. You do too.",
     };
 
+    // Deal from a shuffled set so every town description is used equally
+    // before a new cycle begins.
+    vector<int> remainingDialogues;
+    for (int i = 0; i < static_cast<int>(dialogues.size()); ++i) {
+        remainingDialogues.push_back(i);
+    }
+
     int choice = 0;
     while (true) {
         cout << "\nYou have arrived in town. What would you like to do?" << endl
