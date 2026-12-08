@@ -323,7 +323,7 @@ void startQuest3(Character& player){
     printWithDelay("The life has been taken from the foe and " + player.name + " has emerged victorious.");
     printWithDelay("The forest still calls out your name. Continue forward brave traveller!");
     printWithDelay("QUEST 2 - {PIXIE/GOLEM} BATTLE COMPLETE");
-    printWithDelay("NAME finds a portal appearing below their feet, sucking them in through a vortex of time! ");
+    printWithDelay( player.name + " finds a portal appearing below their feet, sucking them in through a vortex of time! ");
     town(player);
 
 }
@@ -370,7 +370,7 @@ void startQuest1(Character& player) {
         Enemy goblin = makeGoblin();
 
         if (fight(player, goblin)) {
-            cout << "The wind has been taken from the goblins and PLACENAME has emerged victorious." << endl;
+            cout << "The wind has been taken from the goblins and" << player.name << " has emerged victorious." << endl;
             cout << "The forest still calls out your name. Continue forward brave traveller!" << endl;
             cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
             player.questProgress = 3;
@@ -385,7 +385,7 @@ void startQuest1(Character& player) {
         }
         else {
             if (!isAlive(player)) {
-                cout << "The goblins have proven to be too much for PLACENAME and they have been defeated." << endl;
+                cout << "The goblins have proven to be too much for " << player.name << " and they have been defeated." << endl;
             }
             cout << "Retry? (Y/N)" << endl;
             cin >> retry;
