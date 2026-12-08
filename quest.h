@@ -1,11 +1,13 @@
 #include <string>
 using namespace std;
 
+
 void printWithDelay(const string& message) {
     cout << message << endl;
     this_thread::sleep_for(chrono::seconds(5));
 }
 
+// ---------- quest 2 progression ----------
 void LeftForest(Character& player){
         printWithDelay(player.name + " ventures Left, and follows the light deep within the cave. A lit tourch reveals a stronghold door which appears before " + player.name);
         printWithDelay(player.name + " pushes the door open into the dark room, and takes the torch, tracing it along the walls until they notice some of the stones open their eyes and jump out!");
@@ -22,3 +24,6 @@ void RightForest(Character& player){
     printWithDelay("QUEST 2 BATTLE - FURIOUS PIXIE - START!");
           // Initiate combat with pixie here!
 };
+
+// ---------- quest 3 progression -----------
+
