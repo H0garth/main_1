@@ -22,7 +22,11 @@ bool saveGame(const Character& character, const string& filename) {
            << character.Move_2 << ' '
            << character.Move_3 << ' '
            << character.Move_4 << ' '
-           << character.questProgress << '\n';
+           << character.questProgress << '\n'
+           << character.attack << ' '
+           << character.magic_attack << ' '
+           << character.defence << ' '
+           << character.className << '\n';
 
     output.close();
     return output.good();
@@ -47,7 +51,12 @@ bool loadGame(Character& character, const string& filename) {
         return false;
     }
 
+    // defaults for older save files
     savedCharacter.questProgress = 0;
+    savedCharacter.attack = 1.0;
+    savedCharacter.magic_attack = 1.0;
+    savedCharacter.defence = 1.0;
+    savedCharacter.className = "Adventurer";
 
     // Move slots and quest progress are optional for older save files.
     input >> ws;
@@ -71,9 +80,20 @@ bool loadGame(Character& character, const string& filename) {
             if (input.fail()) {
                 savedCharacter.questProgress = 0;
             }
+
+            // the new stats: only used if all four are there
+            double attack, magic_attack, defence;
+            string className;
+            if (input >> attack >> magic_attack >> defence >> className) {
+                savedCharacter.attack = attack;
+                savedCharacter.magic_attack = magic_attack;
+                savedCharacter.defence = defence;
+                savedCharacter.className = className;
+            }
         }
     }
 
     character = savedCharacter;
     return true;
 }
+

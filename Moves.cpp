@@ -15,7 +15,8 @@ bool loadMoves(const string& filename) {
            input >> allMoves[numMoves].name
                  >> allMoves[numMoves].damage
                  >> allMoves[numMoves].cost
-                 >> allMoves[numMoves].defense) {
+                 >> allMoves[numMoves].defense 
+                 >> allMoves[numMoves].isMagic){
 
         // turn underscores into spaces, e.g. Heavy_strike -> Heavy strike
         for (int i = 0; i < (int)allMoves[numMoves].name.length(); i++) {
@@ -38,3 +39,4 @@ const Move& getMove(int id) {
 int moveCount() {
     return numMoves;
 }
+
