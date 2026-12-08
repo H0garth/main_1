@@ -18,7 +18,7 @@ void LeftForest(Character& player){
         printWithDelay("QUEST 2 BATTLE - STONE GOLEMS - START!");
         Enemy Golem = makeGolem();
          if (fight(player, Golem)) {
-            // add story stuff here marc
+            startQuest3(player);
             player.questProgress = 3;
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
@@ -62,7 +62,7 @@ void RightForest(Character& player){
         cout << "QUEST 2 BATTLE - FURIOUS PIXIE - START!"<< endl;
         Enemy pixie = makePixie();
         if (fight(player, pixie)) {
-            // add story stuff here marc
+            startQuest3(player);
             player.questProgress = 5;
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
@@ -90,6 +90,4 @@ void RightForest(Character& player){
     } while (retry == 'Y' || retry == 'y');
 };
 
-
-// ---------- quest 3 progression -----------
 
