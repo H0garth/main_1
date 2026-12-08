@@ -51,14 +51,29 @@ private:
 
         player.gold -= item.getPrice();
         switch (item.getPotionType()) {
-            case PotionType::Health:
-                player.hpPotions++;
+            case PotionType::Health: {
+                const int previousHp = player.hp;
+                player.hp += 50;
+                if (player.hp > player.maxHp) {
+                    player.hp = player.maxHp;
+                }
+                cout << "The health potion restores " << player.hp - previousHp
+                     << " HP." << endl;
                 break;
-            case PotionType::Mana:
-                player.mpPotions++;
+            }
+            case PotionType::Mana: {
+                const int previousMp = player.Mp;
+                player.Mp += 50;
+                if (player.Mp > player.maxMp) {
+                    player.Mp = player.maxMp;
+                }
+                cout << "The mana potion restores " << player.Mp - previousMp
+                     << " MP." << endl;
                 break;
+            }
             case PotionType::XP:
-                player.xpPotions++;
+                cout << "The XP potion grants 50 XP." << endl;
+                gainXp(player, 50);
                 break;
         }
 
@@ -66,7 +81,8 @@ private:
             cout << "Purchase saved in memory, but could not save character.txt." << endl;
             return;
         }
-        cout << "Transaction successful! You bought " << item.getName() << "." << endl;
+        cout << "Transaction successful! You bought and used " << item.getName()
+             << "." << endl;
     }
 
 public:
