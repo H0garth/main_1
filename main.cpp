@@ -158,6 +158,16 @@ void town(Character& player) {
 
 // ---------- quests ----------
 
+void finale(Character& player){
+    printWithDelay("The life has been taken from the MOON and " + player.name + " has emerged victorious.");
+    printWithDelay("The Moon crumbles into trillions of fragments that scatter around space.");
+    printWithDelay(player.name + " holds their breath and eventually loses consciousness...");
+    printWithDelay("Zzz...");
+    printWithDelay("Wake up!");
+    printWithDelay("It's time to go to your Analogue Electronics Lab!");
+    printWithDelay("The End! Thank you for playing!");
+}
+
 void startQuest5(Character& player){
     printWithDelay("The life has been taken from the CLOUD QUEEN and " + player.name + " has emerged victorious.");
     printWithDelay("The entire cloud kingdom shakes and crumbles! " + player.name + " braces for impact!" );
@@ -166,7 +176,43 @@ void startQuest5(Character& player){
     printWithDelay("A white light flashes across the entire universe...");
     printWithDelay("The moon has come to life...." );
     printWithDelay("Y o u  a r e  f a r  t o o  w e a k  f o r   m e ! ");
-    printWithDelay("QUEST 5 - FINAL BATTLE - THE MOON - START!");
+
+       char retry;
+        do {
+            retry = 'N';
+        printWithDelay("QUEST 5 - FINAL BATTLE - CLOUD QUEEN - START!");
+        Enemy Moon = makeMoon();
+         if (fight(player, Moon)) {
+            finale(player); // start finale
+            player.questProgress = 5;
+            if (!saveGame(player)) {
+                cout << "Could not save quest progress." << endl;
+            }
+            // gainXp(player, 50);          // quest reward goes here
+            cout << "The player gained 500Xp" << endl;
+            gainXp(player, 500);          // quest reward goes here
+           
+            
+        }
+        else {
+            if (!isAlive(player)) {
+                cout << "The Queen has been proven to be too much for " << player.name << "and they have been defeated." << endl;
+            }
+            cout << "Retry? (Y/N)" << endl;
+            cin >> retry;
+            if (!cin) {
+                cin.clear();
+                if (cin.eof()) {
+                    cout << "Input closed. Ending the quest." << endl;
+                    break;
+                }
+            }
+            if (retry == 'Y' || retry == 'y') {
+                player.hp = player.maxHp;   // a retry starts at full health
+            }
+        }
+    } while (retry == 'Y' || retry == 'y');
+
 }
 
 void startQuest4(Character& player){
@@ -177,7 +223,43 @@ void startQuest4(Character& player){
     printWithDelay("A castle appears.....");
     printWithDelay("Suddenly, the archway opens and a large figure rushes out towards " + player.name + "!!!!" );
     printWithDelay("'My strongest knight has fallen to you! Let us see what you are made of!'");
-    printWithDelay("QUEST 4 BATTLE - CLOUD QUEEN - START!");
+
+    char retry;
+        do {
+            retry = 'N';
+        printWithDelay("QUEST 4 BATTLE - CLOUD QUEEN - START!");
+        Enemy Queen = makeQueen();
+         if (fight(player, Queen)) {
+            startQuest5(player); // start quest 4
+            player.questProgress = 5;
+            if (!saveGame(player)) {
+                cout << "Could not save quest progress." << endl;
+            }
+            // gainXp(player, 50);          // quest reward goes here
+            cout << "The player gained 500Xp" << endl;
+            gainXp(player, 500);          // quest reward goes here
+           
+            
+        }
+        else {
+            if (!isAlive(player)) {
+                cout << "The Queen has been proven to be too much for " << player.name << "and they have been defeated." << endl;
+            }
+            cout << "Retry? (Y/N)" << endl;
+            cin >> retry;
+            if (!cin) {
+                cin.clear();
+                if (cin.eof()) {
+                    cout << "Input closed. Ending the quest." << endl;
+                    break;
+                }
+            }
+            if (retry == 'Y' || retry == 'y') {
+                player.hp = player.maxHp;   // a retry starts at full health
+            }
+        }
+    } while (retry == 'Y' || retry == 'y');
+
 }
 
 
@@ -186,7 +268,43 @@ void finishQuest3(Character& player){
     printWithDelay("After exiting the shop, " + player.name + " realises they have been transported high up in the clouds");
     printWithDelay("A cold wind suddenly catches " + player.name + " as they search for an exit off the sky island.");
     printWithDelay("An enemy appears out of the thick cloud, and they prepare to attack!");
-    printWithDelay("QUEST 3 BATTLE - CLOUD KNIGHT - START!");
+
+        char retry;
+        do {
+            retry = 'N';
+        printWithDelay("QUEST 3 BATTLE - CLOUD KNIGHT - START!");
+        Enemy Knight = makeKnight();
+         if (fight(player, Knight)) {
+            startQuest4(player); // start quest 4
+            player.questProgress = 4;
+            if (!saveGame(player)) {
+                cout << "Could not save quest progress." << endl;
+            }
+            // gainXp(player, 50);          // quest reward goes here
+            cout << "The player gained 250Xp" << endl;
+            gainXp(player, 250);          // quest reward goes here
+           
+            
+        }
+        else {
+            if (!isAlive(player)) {
+                cout << "The Knight has been proven to be too much for " << player.name << "and they have been defeated." << endl;
+            }
+            cout << "Retry? (Y/N)" << endl;
+            cin >> retry;
+            if (!cin) {
+                cin.clear();
+                if (cin.eof()) {
+                    cout << "Input closed. Ending the quest." << endl;
+                    break;
+                }
+            }
+            if (retry == 'Y' || retry == 'y') {
+                player.hp = player.maxHp;   // a retry starts at full health
+            }
+        }
+    } while (retry == 'Y' || retry == 'y');
+
 }
 
 void startQuest3(Character& player){
