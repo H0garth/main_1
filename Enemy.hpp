@@ -30,4 +30,8 @@ public:
     bool isAlive() const;
     void takeDamage(int amount);
     void printStats() const;
+    Enemy makecopy();
 };
+
+Enemy makeGoblin();
+Enemy makeGolem();

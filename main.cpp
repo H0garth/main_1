@@ -5,6 +5,7 @@
 #include "rpg.hpp"
 #include "Moves.hpp"
 #include "Enemy.hpp"
+#include "Enemy.cpp"
 #include "combat.hpp"
 using namespace std;
 
@@ -87,7 +88,7 @@ void startQuest1(Character& player) {
     do {
         retry = 'N';
         cout << "ENTER BATTLE - QUEST 1" << endl;
-        Enemy goblin("Goblin", 20);
+        Enemy goblin = makeGoblin();
 
         if (fight(player, goblin)) {
             cout << "The wind has been taken from the goblins and PLACENAME has emerged victorious." << endl;

@@ -1,6 +1,7 @@
+#pragma once
 #include <string>
 using namespace std;
-//Character
+//Character class
 class Character {
 public:
     string name;

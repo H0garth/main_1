@@ -72,3 +72,18 @@ void Enemy::printStats() const {
          << "HP:   " << hp << endl
          << "Buff: +" << buffBonus << endl;
 }
+Enemy makeGoblin() {
+    Enemy goblin("Goblin", 25);
+    goblin.setMove(0, "Slash", ATTACK, 5);
+    goblin.setMove(1, "Defend", DEFEND, 3);
+    goblin.setMove(2, "Buff self", BUFF, 2);
+    return goblin;
+}
+
+ Enemy makeGolem(){
+    Enemy Golem("Golem", 40);
+    Golem.setMove(0, "SMASH", ATTACK, 10);
+    Golem.setMove(1, "Harden", DEFEND, 5);
+    Golem.setMove(2, "Buff self", BUFF, 3);
+    return Golem;
+ }
