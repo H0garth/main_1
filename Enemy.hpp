@@ -40,4 +40,6 @@ private:
 Enemy makeGoblin();
 Enemy makeGolem();
 Enemy makePixie();
-Enemy makeFinalboss();
+Enemy makeKnight();
+Enemy makeMoon();
+Enemy makeQueen();

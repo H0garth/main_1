@@ -114,11 +114,26 @@ Enemy makeGoblin() {
     Pixie.setMove(2, "Buff self", BUFF, 3);
     return Pixie;
  }
- Enemy makeFinalboss(){
-    Enemy finalboss("Galthitrax", 120);
+ Enemy makeMoon(){
+    Enemy finalboss("The Moon", 120);
     finalboss.setMove(0, "Enhancement", BUFF, 10);
     finalboss.setMove(1, "Wind up", DEFEND, 0);
     finalboss.setMove(2, "Big Bang", ATTACK, 50);
     finalboss.setMove(3, "Defend", DEFEND, 10);
     return finalboss;
  }
+ Enemy makeKnight(){
+    Enemy Knight("Knight", 70);
+    Knight.setMove(0, "Block", DEFEND, 7);
+    Knight.setMove(1, "Gathers speed for Charge", BUFF, 6);
+    Knight.setMove(2, "Gathers speed for Charge", BUFF, 6);
+    Knight.setMove(3, "Collision", ATTACK, 20);
+    return Knight;
+ }
+  Enemy makeQueen(){
+   Enemy Queen("Queen", 80);
+   Queen.setMove(0, "Ice bolt", ATTACK, 15) ;
+   Queen.setMove(1, "fire bolt", ATTACK, 20) ;
+   Queen.setMove(2, "Enhancement", BUFF, 10) ;
+   return Queen; 
+  }

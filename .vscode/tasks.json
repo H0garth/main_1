@@ -12,6 +12,8 @@
                 "${fileDirname}\\Enemy.cpp",
                 "${fileDirname}\\Moves.cpp",
                 "${fileDirname}\\save.cpp",
+                "${fileDirname}\\shop.cpp",
+                "${fileDirname}\\cave.cpp",
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
