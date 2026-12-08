@@ -1,6 +1,7 @@
 #include <string>
 using namespace std;
 
+void startQuest3(Character& player);
 
 void printWithDelay(const string& message) {
     cout << message << endl;
@@ -26,8 +27,7 @@ void LeftForest(Character& player){
             // gainXp(player, 50);          // quest reward goes here
             cout << "The player gained 125Xp" << endl;
             gainXp(player, 125);          // quest reward goes here
-           
-            
+            startQuest3(player);
         }
         else {
             if (!isAlive(player)) {
@@ -69,6 +69,7 @@ void RightForest(Character& player){
             }
             cout << "The player gained 125Xp" << endl;
             gainXp(player, 125);          // quest reward goes here
+            startQuest3(player);
         }
         else {
             if (!isAlive(player)) {

@@ -62,17 +62,29 @@ void explorePath(Character& player, const string& direction) {
 
     if (randomInt(1, 10) == 1) {
         switch (randomInt(1, 3)) {
-            case 1:
-                player.hpPotions++;
-                cout << "You find a health potion!" << endl;
+            case 1: {
+                const int previousHp = player.hp;
+                player.hp += 50;
+                if (player.hp > player.maxHp) {
+                    player.hp = player.maxHp;
+                }
+                cout << "You find and use a health potion, restoring "
+                     << player.hp - previousHp << " HP." << endl;
                 break;
-            case 2:
-                player.mpPotions++;
-                cout << "You find a mana potion!" << endl;
+            }
+            case 2: {
+                const int previousMp = player.Mp;
+                player.Mp += 50;
+                if (player.Mp > player.maxMp) {
+                    player.Mp = player.maxMp;
+                }
+                cout << "You find and use a mana potion, restoring "
+                     << player.Mp - previousMp << " MP." << endl;
                 break;
+            }
             default:
-                player.xpPotions++;
-                cout << "You find an XP potion!" << endl;
+                cout << "You find and use an XP potion, gaining 50 XP." << endl;
+                gainXp(player, 50);
                 break;
         }
         changed = true;
