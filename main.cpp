@@ -183,20 +183,19 @@ void startQuest5(Character& player){
         printWithDelay("QUEST 5 - FINAL BATTLE - CLOUD QUEEN - START!");
         Enemy Moon = makeMoon();
          if (fight(player, Moon)) {
-            finale(player); // start finale
+            gainXp(player, 1000);
             player.questProgress = 5;
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
             // gainXp(player, 50);          // quest reward goes here
-            cout << "The player gained 500Xp" << endl;
-            gainXp(player, 500);          // quest reward goes here
+            cout << "The player gained 1000Xp" << endl;
            
-            
+            finale(player); // start finale
         }
         else {
             if (!isAlive(player)) {
-                cout << "The Queen has been proven to be too much for " << player.name << "and they have been defeated." << endl;
+                cout << "The Moon has been proven to be too much for " << player.name << "and they have been defeated." << endl;
             }
             cout << "Retry? (Y/N)" << endl;
             cin >> retry;
@@ -230,6 +229,7 @@ void startQuest4(Character& player){
         printWithDelay("QUEST 4 BATTLE - CLOUD QUEEN - START!");
         Enemy Queen = makeQueen();
          if (fight(player, Queen)) {
+            gainXp(player, 500);
             startQuest5(player); // start quest 4
             player.questProgress = 5;
             if (!saveGame(player)) {
@@ -239,7 +239,7 @@ void startQuest4(Character& player){
             cout << "The player gained 500Xp" << endl;
             gainXp(player, 500);          // quest reward goes here
            
-            
+            startQuest5(player); // start quest 4
         }
         else {
             if (!isAlive(player)) {
@@ -275,6 +275,7 @@ void finishQuest3(Character& player){
         printWithDelay("QUEST 3 BATTLE - CLOUD KNIGHT - START!");
         Enemy Knight = makeKnight();
          if (fight(player, Knight)) {
+            gainXp(player, 250);
             startQuest4(player); // start quest 4
             player.questProgress = 4;
             if (!saveGame(player)) {
@@ -284,7 +285,8 @@ void finishQuest3(Character& player){
             cout << "The player gained 250Xp" << endl;
             gainXp(player, 250);          // quest reward goes here
            
-            
+            startQuest4(player); // start quest 4
+
         }
         else {
             if (!isAlive(player)) {
