@@ -40,6 +40,10 @@ void explorePath(Character& player, const string& direction) {
             cout << "You escape the enemy and return to the cave entrance." << endl;
             return;
         }
+
+        const int monsterXp = 25;
+        cout << "The " << enemy.name << " dropped " << monsterXp << " XP." << endl;
+        gainXp(player, monsterXp);
     } else {
         const vector<string> Contdialogues = {
             "The cave is eerily quiet, with only the sound of dripping water.",
