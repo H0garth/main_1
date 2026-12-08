@@ -106,6 +106,46 @@ bool gainXp(Character& c, int amount) {
 
 // ---------- quests ----------
 
+void startQuest5(Character& player){
+    printWithDelay("The life has been taken from the CLOUD QUEEN and " + player.name + " has emerged victorious.");
+    printWithDelay("The entire cloud kingdom shakes and crumbles! " + player.name + " braces for impact!" );
+    printWithDelay("Before they reach the ground, they suddenly slow down and float in place...");
+    printWithDelay("The Earth has disappeared! ");
+    printWithDelay("A white light flashes across the entire universe...");
+    printWithDelay("The moon has come to life...." );
+    printWithDelay("Y o u  a r e  f a r  t o o  w e a k  f o r   m e ! ");
+    printWithDelay("QUEST 5 - FINAL BATTLE - THE MOON - START!");
+}
+
+void startQuest4(Character& player){
+    printWithDelay("The life has been taken from the CLOUD KNIGHT and " + player.name + " has emerged victorious.");
+    printWithDelay("The clouds still call out your name. Continue forward brave traveller!");
+    printWithDelay("QUEST 3 - CLOUD KNIGHT BATTLE COMPLETE");
+    printWithDelay(player.name + " climbs up the mountains of cloud and down through the valleys of... more cloud...");
+    printWithDelay("A castle appears.....");
+    printWithDelay("Suddenly, the archway opens and a large figure rushes out towards " + player.name + "!!!!" );
+    printWithDelay("'My strongest knight has fallen to you! Let us see what you are made of!'");
+    printWithDelay("QUEST 4 BATTLE - CLOUD QUEEN - START!");
+}
+
+
+void finishQuest3(Character& player){
+    //transport them back into the quest after the player has finishsed visiting the town.
+    printWithDelay("After exiting the shop, " + player.name + " realises they have been transported high up in the clouds");
+    printWithDelay("A cold wind suddenly catches " + player.name + " as they search for an exit off the sky island.");
+    printWithDelay("An enemy appears out of the thick cloud, and they prepare to attack!");
+    printWithDelay("QUEST 3 BATTLE - CLOUD KNIGHT - START!");
+}
+
+void startQuest3(Character& player){
+    printWithDelay("The life has been taken from the foe and " + player.name + " has emerged victorious.");
+    printWithDelay("The forest still calls out your name. Continue forward brave traveller!");
+    printWithDelay("QUEST 2 - {PIXIE/GOLEM} BATTLE COMPLETE");
+    printWithDelay("NAME finds a portal appearing below their feet, sucking them in through a vortex of time! ");
+    // transport them to the town here! 
+
+}
+
 void startQuest2(Character& player){
     int caveorforest = 0;
     
