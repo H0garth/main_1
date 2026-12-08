@@ -111,17 +111,17 @@ void finishQuest3(Character& player);
 
 void town(Character& player) {
     const vector<string> dialogues = {
-"The town square is full of people going about their business.",
+    "The town square is full of people going about their business.",
         "A big windmill looms over the town, adorned with lovely flowers at its base.",
         "You hear music coming from the inn and laughter from the public house.",
         "You see a chimpanzee in a cage with the sign 'Magic Chimp' above it. You wonder why a chimpanzee is in a fantasy game.",
-        "A wise old man approaches you 'You, listen closely, look at my hands.' he stretches out his palms to show two pill shaped objects, one red one blue. He eats both and smiles at you. 'I love sweets.' "
-        "A balding man comes over to you and says, 'I was on my way down here, I stopped at a treasure store. I’m waiting in line to pay and the guy in front of me puts down a dozen newt eyes, two big bags of frog toes, one of those cheap-o one-gallon bottles of the generic brand hemlock and a nasty rotting dragon eyelid. He turns to the clerk and says to him 'my girlfriend just had an operation; she can only eat certain things.' I look at him and I go 'yeah right, what did she have a cauldron transplant?' ' he waits for you to laugh, but you don't. "
-        "A man comes over to you while you're checking out the town. He shows you a little parchment paper he's been writing on 'this is the king of the trolls, his name is ZugZug'. He gives you a big grin. His caretaker swiftly takes him away from you. 'Come along now, Jesse.' She then turns to you: 'He's gone senile' She says, 'He just turned 25'."
-        "You enter the tavern and meet a man with a beard. He has a cage with a skinny, pale man inside. He says 'This here is my baby brother, I'm takin' him up t' Californy and chargin' folks a nickel to look at 'im.'. Does California exist in this world?"
-        "You trip and fall on the cobblestone. Everyone thinks you're a loser."
-        "The sun is shining beautifully through the trees."
-        "You walk down the Wizard's Alley and see the young apprentices smoking pipes behind the shops. You wonder if they are allowed to do that. Just then their headmaster appears and shoots a fireball at them. They scatter and run away. You do too."
+        "A wise old man approaches you 'You, listen closely, look at my hands.' he stretches out his palms to show two pill shaped objects, one red one blue. He eats both and smiles at you. 'I love sweets.' ",
+        "A balding man comes over to you and says, 'I was on my way down here, I stopped at a treasure store. I’m waiting in line to pay and the guy in front of me puts down a dozen newt eyes, two big bags of frog toes, one of those cheap-o one-gallon bottles of the generic brand hemlock and a nasty rotting dragon eyelid. He turns to the clerk and says to him 'my girlfriend just had an operation; she can only eat certain things.' I look at him and I go 'yeah right, what did she have a cauldron transplant?' ' he waits for you to laugh, but you don't. ",
+        "A man comes over to you while you're checking out the town. He shows you a little parchment paper he's been writing on 'this is the king of the trolls, his name is ZugZug'. He gives you a big grin. His caretaker swiftly takes him away from you. 'Come along now, Jesse.' She then turns to you: 'He's gone senile' She says, 'He just turned 25'.",
+        "You enter the tavern and meet a man with a beard. He has a cage with a skinny, pale man inside. He says 'This here is my baby brother, I'm takin' him up t' Californy and chargin' folks a nickel to look at 'im.'. Does California exist in this world?",
+        "You trip and fall on the cobblestone. Everyone thinks you're a loser.",
+        "The sun is shining beautifully through the trees.",
+        "You walk down the Wizard's Alley and see the young apprentices smoking pipes behind the shops. You wonder if they are allowed to do that. Just then their headmaster appears and shoots a fireball at them. They scatter and run away. You do too.",
     };
 
     int choice = 0;
