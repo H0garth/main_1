@@ -28,7 +28,7 @@ void LeftForest(Character& player){
             }
             // gainXp(player, 50);          // quest reward goes here
             cout << "The player gained 125Xp" << endl;
-            gainXp(player, 125);          // quest reward goes here
+            gainXp(player, 150);          // quest reward goes here
             startQuest3(player);
         }
         else {
@@ -70,7 +70,7 @@ void RightForest(Character& player){
                 cout << "Could not save quest progress." << endl;
             }
             cout << "The player gained 125Xp" << endl;
-            gainXp(player, 125);          // quest reward goes here
+            gainXp(player, 150);          // quest reward goes here
             startQuest3(player);
         }
         else {
