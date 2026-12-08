@@ -13,9 +13,13 @@
 #include "save.h"
 #include "shop.hpp"
 #include "cave.hpp"
+
+bool gainXp(Character& c, int amount);
+bool isAlive(const Character& c);
+void startQuest3(Character& player);
+
 #include "quest.h"
 using namespace std;
-
 // ---------- helpers ----------
 
 int randomInt(int min, int max) {
