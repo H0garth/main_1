@@ -10,6 +10,7 @@
 #include "Enemy.hpp"
 #include "combat.hpp"
 #include "save.h"
+#include "quest.h"
 using namespace std;
 
 // ---------- helpers ----------
@@ -18,11 +19,6 @@ int randomInt(int min, int max) {
     static mt19937 rng(random_device{}());
     uniform_int_distribution<int> dist(min, max);
     return dist(rng);
-}
-
-void printWithDelay(const string& message) {
-    cout << message << endl;
-    this_thread::sleep_for(chrono::seconds(5));
 }
 
 // ---------- character ----------
@@ -110,6 +106,25 @@ bool gainXp(Character& c, int amount) {
 
 // ---------- quests ----------
 
+void startQuest2(Character& player){
+    int caveorforest = 0;
+    
+    printWithDelay("The wind has been taken from the goblins and" + player.name + "has emerged victorious.");
+    printWithDelay("The forest still calls out your name. Continue forward brave traveller!");
+    printWithDelay(player.name + " recovers from the victory, and proceeds where they were going. ");
+    cout<<"A sign appears, diverging two paths before " + player.name + ", will they turn Left(1) into a cave or Right(2) deeper into the forest?" << endl;
+    cin >> caveorforest;
+
+    if (caveorforest == 1){
+    LeftForest(player);
+    };
+    
+    if (caveorforest == 2){
+    RightForest(player);
+    };
+
+}
+
 void startQuest1(Character& player) {
     if (player.questProgress >= 3) {
         cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
@@ -117,9 +132,9 @@ void startQuest1(Character& player) {
     }
 
     if (player.questProgress == 0) {
-        printWithDelay(player.name + " arises from their slumber and ventures out into the forest where the path towards PLACENAME begins.");
+        printWithDelay(player.name + " arises from their slumber and ventures out into the forest where the path towards The Treasure begins.");
         printWithDelay("The path winds and bends when suddenly " + player.name + " trips and falls, feeling a net hoist them up into the air.");
-        printWithDelay("As " + player.name + " cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the ...");
+        printWithDelay("As " + player.name + " cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the test!");
         player.questProgress = 1;
         if (!saveGame(player)) {
             cout << "Could not save quest progress." << endl;
@@ -140,6 +155,8 @@ void startQuest1(Character& player) {
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
+            // gainXp(player, 50);          // quest reward goes here
+            startQuest2(player);         // uncomment once quest 2 is written
             cout << "The player gained 100Xp" << endl;
             gainXp(player, 100);          // quest reward goes here
             // startQuest2(player);         // uncomment once quest 2 is written
@@ -164,23 +181,22 @@ void startQuest1(Character& player) {
     } while (retry == 'Y' || retry == 'y');
 }
 
-/*
-void startQuest2() {
-    ... paste your existing startQuest2 / LeftForest / RightForest code here ...
-}
-*/
+
+
+
 
 // ---------- main ----------
 
 int main() {
-    namespace fs = filesystem;
-
-    fs::path movesFile = fs::current_path() / "moves.txt";
-    if (!fs::exists(movesFile)) {
-        movesFile = fs::absolute("moves.txt");
+    const string movesFile = "moves.txt";
+    ifstream movesFileCheck(movesFile);
+    if (!movesFileCheck) {
+        cout << "Could not find moves.txt." << endl;
+        return 1;
     }
+    movesFileCheck.close();
 
-    if (!loadMoves(movesFile.string())) {
+    if (!loadMoves(movesFile)) {
         cout << "Could not find moves.txt." << endl;
         return 1;
     }
