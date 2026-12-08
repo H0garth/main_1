@@ -15,6 +15,7 @@ enum class PotionType {
     XP
 };
 
+
 class Item {
 private:
     int price;
@@ -29,6 +30,7 @@ public:
     int getPrice() const { return price; }
     const string& getName() const { return name; }
     PotionType getPotionType() const { return potionType; }
+
 
     void display() const {
         cout << name << " - " << price << " gold - " << desc << endl;
@@ -70,9 +72,15 @@ private:
 public:
     explicit Shop(Character& character) : player(character), current(0) {}
 
+
     void addItem(const Item& item) { items.push_back(item); }
 
     void run() {
+        if (items.empty()) {
+            cout << "The shop is empty!" << endl;
+            return;
+        }
+
         cout << "Welcome to the Treasures Cabin!" << endl;
         int choice = 0;
         while (true) {

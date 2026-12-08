@@ -1,7 +1,8 @@
 #include "Enemy.hpp"
 #include <iostream>
 
-Enemy::Enemy(const string& enemyName, int enemyHp) {
+Enemy::Enemy(const string& enemyName, int enemyHp)
+    : moves(3), nextMoveIndex(0) {
     name = enemyName;
     hp = enemyHp;
     buffBonus = 0;
@@ -14,17 +15,20 @@ Enemy::Enemy(const string& enemyName, int enemyHp) {
 }
 
 void Enemy::setMove(int slot, const string& moveName, MoveType type, int power) {
-    if (slot < 0 || slot > 2) {
-        return;                 // ignore bad slots
+    if (slot < 0) {
+        return;
+    }
+    if (static_cast<size_t>(slot) >= moves.size()) {
+        moves.resize(static_cast<size_t>(slot) + 1);
     }
     moves[slot].name = moveName;
     moves[slot].type = type;
     moves[slot].power = power;
 }
 
-void Enemy::useMove(int slot, Character& target) {
-    if (slot < 0 || slot > 2) {
-        return;
+int Enemy::useMove(int slot, Character& target, int targetShield) {
+    if (slot < 0 || static_cast<size_t>(slot) >= moves.size()) {
+        return 0;
     }
 
     shield = 0;                 // a previous defend wears off when the enemy acts again
@@ -32,11 +36,23 @@ void Enemy::useMove(int slot, Character& target) {
 
     if (m.type == ATTACK) {
         int dmg = m.power + buffBonus;
+        if (dmg < 0) {
+            dmg = 0;
+        }
+        int blocked = targetShield;
+        if (blocked < 0) {
+            blocked = 0;
+        }
+        if (blocked > dmg) {
+            blocked = dmg;
+        }
+        dmg -= blocked;
         target.hp -= dmg;
         if (target.hp < 0) {
             target.hp = 0;
         }
         cout << name << " uses " << m.name << " and deals " << dmg << " damage!" << endl;
+        return blocked;
     }
     else if (m.type == DEFEND) {
         shield = m.power;
@@ -46,10 +62,13 @@ void Enemy::useMove(int slot, Character& target) {
         buffBonus += m.power;
         cout << name << " uses " << m.name << " and grows stronger!" << endl;
     }
+    return 0;
 }
 
-void Enemy::takeTurn(Character& target) {
-    useMove(randomInt(0, 2), target);   // randomInt is declared in rpg.hpp
+int Enemy::takeTurn(Character& target, int targetShield) {
+    int blocked = useMove(static_cast<int>(nextMoveIndex), target, targetShield);
+    nextMoveIndex = (nextMoveIndex + 1) % moves.size();
+    return blocked;
 }
 
 bool Enemy::isAlive() const {
@@ -72,3 +91,34 @@ void Enemy::printStats() const {
          << "HP:   " << hp << endl
          << "Buff: +" << buffBonus << endl;
 }
+Enemy makeGoblin() {
+    Enemy goblin("Goblin", 25);
+    goblin.setMove(0, "Slash", ATTACK, 5);
+    goblin.setMove(1, "Defend", DEFEND, 3);
+    goblin.setMove(2, "Buff self", BUFF, 2);
+    goblin.setMove(3, "Buff self test test test", BUFF, 999);
+    return goblin;
+}
+
+ Enemy makeGolem(){
+    Enemy Golem("Golem", 60);
+    Golem.setMove(0, "SMASH", ATTACK, 10);
+    Golem.setMove(1, "Harden", DEFEND, 5);
+    Golem.setMove(2, "Buff self", BUFF, 3);
+    return Golem;
+ }
+ Enemy makePixie(){
+    Enemy Pixie("Pixie", 40);
+    Pixie.setMove(0, "setup strike", ATTACK, 5);
+    Pixie.setMove(1, "Quick Slash", ATTACK, 15);
+    Pixie.setMove(2, "Buff self", BUFF, 3);
+    return Pixie;
+ }
+ Enemy makeFinalboss(){
+    Enemy finalboss("Galthitrax", 120);
+    finalboss.setMove(0, "Enhancement", BUFF, 10);
+    finalboss.setMove(1, "Wind up", DEFEND, 0);
+    finalboss.setMove(2, "Big Bang", ATTACK, 50);
+    finalboss.setMove(3, "Defend", DEFEND, 10);
+    return finalboss;
+ }

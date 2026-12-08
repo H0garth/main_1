@@ -13,6 +13,7 @@
 #include "combat.hpp"
 #include "save.h"
 #include "shop.hpp"
+#include "quest.h"
 using namespace std;
 
 // ---------- helpers ----------
@@ -21,11 +22,6 @@ int randomInt(int min, int max) {
     static mt19937 rng(random_device{}());
     uniform_int_distribution<int> dist(min, max);
     return dist(rng);
-}
-
-void printWithDelay(const string& message) {
-    cout << message << endl;
-    this_thread::sleep_for(chrono::seconds(5));
 }
 
 // ---------- character ----------
@@ -57,7 +53,7 @@ Character createCharacter(const string& className, int hp, int mp,
     return c;
 }
 
-// The classes the player can pick from. Change the numbers here to balance them.
+// The classes the player can pick from
 vector<Character> getClasses() {
     //                                 name       hp   mp  atk  magic  def
     Character fighter = createCharacter("Fighter", 130, 30, 1.0, 0.5, 1.5);
@@ -93,12 +89,17 @@ void printStats(const Character& c) {
 // ---------- levels ----------
 
 void levelUp(Character& c) {
+    cout << "level up"<< endl;
     c.level++;
     c.xpToNextLevel = c.xpToNextLevel + 50;
     c.maxHp += 10;
     c.maxMp += 5;
     c.hp = c.maxHp;
-    c.Mp = c.maxMp;
+    c.Mp = c.maxMp; 
+    c.attack += 0.2;
+    c.defence +=0.2;
+    c.magic_attack += 0.2 ;           // stat increase on level up
+    printStats(c);
 }
 
 bool gainXp(Character& c, int amount) {
@@ -144,7 +145,7 @@ void town(Character& player) {
                 "You hear music coming from the inn."
             };
 
-             cout << dialogues[randomInt(0, 2)] << endl;
+            cout << dialogues[randomInt(0, 2)] << endl;
         } else if (choice == 3) {
             cout << "The cave is not available yet." << endl;
         } else if (choice == 4) {
@@ -156,6 +157,24 @@ void town(Character& player) {
     }
 }
 
+void startQuest2(Character& player){
+    int caveorforest = 0;
+    
+    printWithDelay("The wind has been taken from the goblins and" + player.name + "has emerged victorious.");
+    printWithDelay("The forest still calls out your name. Continue forward brave traveller!");
+    printWithDelay(player.name + " recovers from the victory, and proceeds where they were going. ");
+    cout<<"A sign appears, diverging two paths before " + player.name + ", will they turn Left(1) into a cave or Right(2) deeper into the forest?" << endl;
+    cin >> caveorforest;
+
+    if (caveorforest == 1){
+    LeftForest(player);
+    };
+    
+    if (caveorforest == 2){
+    RightForest(player);
+    };
+}
+
 void startQuest1(Character& player) {
     if (player.questProgress >= 3) {
         cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
@@ -164,9 +183,9 @@ void startQuest1(Character& player) {
     }
 
     if (player.questProgress == 0) {
-        printWithDelay(player.name + " arises from their slumber and ventures out into the forest where the path towards PLACENAME begins.");
+        printWithDelay(player.name + " arises from their slumber and ventures out into the forest where the path towards The Treasure begins.");
         printWithDelay("The path winds and bends when suddenly " + player.name + " trips and falls, feeling a net hoist them up into the air.");
-        printWithDelay("As " + player.name + " cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the ...");
+        printWithDelay("As " + player.name + " cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the test!");
         player.questProgress = 1;
         if (!saveGame(player)) {
             cout << "Could not save quest progress." << endl;
@@ -177,7 +196,7 @@ void startQuest1(Character& player) {
     do {
         retry = 'N';
         cout << "ENTER BATTLE - QUEST 1" << endl;
-        Enemy goblin("Goblin", 20);
+        Enemy goblin = makeGoblin();
 
         if (fight(player, goblin)) {
             cout << "The wind has been taken from the goblins and PLACENAME has emerged victorious." << endl;
@@ -188,6 +207,9 @@ void startQuest1(Character& player) {
                 cout << "Could not save quest progress." << endl;
             }
             // gainXp(player, 50);          // quest reward goes here
+            startQuest2(player);         // uncomment once quest 2 is written
+            cout << "The player gained 100Xp" << endl;
+            gainXp(player, 100);          // quest reward goes here
             // startQuest2(player);         // uncomment once quest 2 is written
         }
         else {
@@ -214,23 +236,22 @@ void startQuest1(Character& player) {
     }
 }
 
-/*
-void startQuest2() {
-    ... paste your existing startQuest2 / LeftForest / RightForest code here ...
-}
-*/
+
+
+
 
 // ---------- main ----------
 
 int main() {
-    namespace fs = filesystem;
-
-    fs::path movesFile = fs::current_path() / "moves.txt";
-    if (!fs::exists(movesFile)) {
-        movesFile = fs::absolute("moves.txt");
+    const string movesFile = "moves.txt";
+    ifstream movesFileCheck(movesFile);
+    if (!movesFileCheck) {
+        cout << "Could not find moves.txt." << endl;
+        return 1;
     }
+    movesFileCheck.close();
 
-    if (!loadMoves(movesFile.string())) {
+    if (!loadMoves(movesFile)) {
         cout << "Could not find moves.txt." << endl;
         return 1;
     }

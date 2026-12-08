@@ -1,8 +1,7 @@
 #pragma once
-
 #include <string>
 using namespace std;
-//Character
+//Character class
 class Character {
 public:
     string name;
@@ -32,6 +31,8 @@ int randomInt(int min, int max);
 
 //Checking
 Character createCharacter(const std::string& name, int hp, int mp);
+Character createCharacter(const std::string& name, int hp, int mp,
+                          double attack, double magic_attack, double defence);
 
 // OLD (attack/defense version)
 // Character createCharacter(const std::string& name, int hp, int attack, int defense);
