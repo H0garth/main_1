@@ -48,8 +48,8 @@ void explorePath(Character& player, const string& direction) {
         const vector<string> Contdialogues = {
             "The cave is eerily quiet, with only the sound of dripping water.",
             "You walk over loose stones, the ground feeling unstable under your feet.",
-            "A ravine opens up ahead, but you find a narrow ledge to cross."
-            "You find an enscription on the wall 'Benny Harvey R.I.P'"
+            "A ravine opens up ahead, but you find a narrow ledge to cross.",
+            "You find an enscription on the wall 'Benny Harvey R.I.P'",
             "You notice strange markings on the walls, possibly left by previous adventurers: 'Eat my shorts'",
             };
 
@@ -107,8 +107,8 @@ void runCave(Character& player) {
     const vector<string> entranceDialogues = {
         "You bid farewell to the sunlight and the warmth of the outside world.",
         "The cave entrance is dark and foreboding.",
-        "You hear chattering voices and the jittering of sharp teeth."
-        "You hope your fortune is good to you."
+        "You hear chattering voices and the jittering of sharp teeth.",
+        "You hope your fortune is good to you.",
     };
     cout << entranceDialogues[randomInt(0, static_cast<int>(entranceDialogues.size()) - 1)]
          << endl;
