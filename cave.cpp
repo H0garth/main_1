@@ -50,6 +50,8 @@ void explorePath(Character& player, const string& direction) {
             "You walk over loose stones, the ground feeling unstable under your feet.",
             "A ravine opens up ahead, but you find a narrow ledge to cross.",
             "You find an enscription on the wall 'Benny Harvey R.I.P'",
+            "You find an enscription on the wall 'I am the one who knocks'",
+            "You bend down to tie your shoes.",
             "You notice strange markings on the walls, possibly left by previous adventurers: 'Eat my shorts'",
             };
 
