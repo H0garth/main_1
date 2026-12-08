@@ -26,7 +26,10 @@ bool saveGame(const Character& character, const string& filename) {
            << character.attack << ' '
            << character.magic_attack << ' '
            << character.defence << ' '
-           << character.className << '\n';
+           << character.className << '\n'
+           << character.hpPotions << ' '
+           << character.mpPotions << ' '
+           << character.xpPotions << '\n';
 
     output.close();
     return output.good();
@@ -57,6 +60,9 @@ bool loadGame(Character& character, const string& filename) {
     savedCharacter.magic_attack = 1.0;
     savedCharacter.defence = 1.0;
     savedCharacter.className = "Adventurer";
+    savedCharacter.hpPotions = 0;
+    savedCharacter.mpPotions = 0;
+    savedCharacter.xpPotions = 0;
 
     // Move slots and quest progress are optional for older save files.
     input >> ws;
@@ -89,6 +95,16 @@ bool loadGame(Character& character, const string& filename) {
                 savedCharacter.magic_attack = magic_attack;
                 savedCharacter.defence = defence;
                 savedCharacter.className = className;
+            }
+
+            input >> ws;
+            input >> savedCharacter.hpPotions
+                  >> savedCharacter.mpPotions
+                  >> savedCharacter.xpPotions;
+            if (input.fail()) {
+                savedCharacter.hpPotions = 0;
+                savedCharacter.mpPotions = 0;
+                savedCharacter.xpPotions = 0;
             }
         }
     }

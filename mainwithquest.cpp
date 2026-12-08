@@ -24,6 +24,10 @@ Character createCharacter(const string& name, int hp, int mp) {
     c.xp = 0;
     c.xpToNextLevel = 100;
     c.gold = 0;
+    c.hpPotions = 0;
+    c.mpPotions = 0;
+    c.xpPotions = 0;
+    c.className = "Adventurer";
     c.Move_1 = 0;
     c.Move_2 = 1;
     c.Move_3 = 2;

@@ -17,6 +17,9 @@ public:
     int xp;
     int xpToNextLevel;
     int gold;
+    int hpPotions;
+    int mpPotions;
+    int xpPotions;
     int Move_1;
     int Move_2;
     int Move_3;
