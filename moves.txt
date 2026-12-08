@@ -1,5 +1,5 @@
-Slash 5 0 0
-Defend 0 0 5
-Heavy_strike 10 5 0
-Deflecting_blow 5 5 5
-Fireball 15 10 0
+Slash 5 0 0 0
+Defend 0 0 5 0
+Heavy_strike 10 5 0 0
+Deflecting_blow 5 5 5 0
+Fireball 15 10 0 1

@@ -5,5 +5,5 @@
 
 using namespace std;
 
-bool saveGame(const Character& character, const string& filename = "save.txt");
-bool loadGame(Character& character, const string& filename = "save.txt");
+bool saveGame(const Character& character, const string& filename = "character.txt");
+bool loadGame(Character& character, const string& filename = "character.txt");

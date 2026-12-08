@@ -2,11 +2,15 @@
 #include <random>
 #include <chrono>
 #include <thread>
+#include <fstream>
+#include <filesystem>
+#include <vector>
 #include "rpg.hpp"
 #include "Moves.hpp"
 #include "Enemy.hpp"
 #include "Enemy.cpp"
 #include "combat.hpp"
+#include "save.h"
 using namespace std;
 
 // ---------- helpers ----------
@@ -19,19 +23,24 @@ int randomInt(int min, int max) {
 
 void printWithDelay(const string& message) {
     cout << message << endl;
-    this_thread::sleep_for(chrono::seconds(3));
+    this_thread::sleep_for(chrono::seconds(5));
 }
 
 // ---------- character ----------
 
-Character createCharacter(const string& name, int hp, int mp) {
+Character createCharacter(const string& className, int hp, int mp,
+                          double attack, double magic_attack, double defence) {
     Character c;
-    c.name = name;
+    c.name = "";
+    c.className = className;
     c.level = 1;
     c.hp = hp;
     c.maxHp = hp;
     c.Mp = mp;
     c.maxMp = mp;
+    c.attack = attack;
+    c.magic_attack = magic_attack;
+    c.defence = defence;
     c.xp = 0;
     c.xpToNextLevel = 100;
     c.gold = 0;
@@ -39,7 +48,22 @@ Character createCharacter(const string& name, int hp, int mp) {
     c.Move_2 = 1;
     c.Move_3 = 2;
     c.Move_4 = 3;
+    c.questProgress = 0;
     return c;
+}
+
+// The classes the player can pick from. Change the numbers here to balance them.
+vector<Character> getClasses() {
+    //                                 name       hp   mp  atk  magic  def
+    Character fighter = createCharacter("Fighter", 130, 30, 1.0, 0.5, 1.5);
+    Character rogue   = createCharacter("Rogue",   100, 50, 1.5, 1.0, 0.5);
+    Character mage    = createCharacter("Mage",     70, 80, 0.5, 1.5, 1.0);
+
+    // the mage swaps Heavy strike for Fireball
+    mage.Move_3 = 3;    // Deflecting blow
+    mage.Move_4 = 4;    // Fireball
+
+    return { fighter, rogue, mage };
 }
 
 bool isAlive(const Character& c) {
@@ -47,10 +71,13 @@ bool isAlive(const Character& c) {
 }
 
 void printStats(const Character& c) {
-    cout << "=== " << c.name << " ===" << endl
+    cout << "=== " << c.name << " the " << c.className << " ===" << endl
          << "Level: " << c.level << endl
          << "HP:    " << c.hp << "/" << c.maxHp << endl
          << "MP:    " << c.Mp << "/" << c.maxMp << endl
+         << "Attack:       x" << c.attack << endl
+         << "Magic attack: x" << c.magic_attack << endl
+         << "Defence:      x" << c.defence << endl
          << "XP:    " << c.xp << "/" << c.xpToNextLevel << endl
          << "Gold:  " << c.gold << endl;
 }
@@ -80,9 +107,20 @@ bool gainXp(Character& c, int amount) {
 // ---------- quests ----------
 
 void startQuest1(Character& player) {
-    printWithDelay("NAME arises from their slumber and ventures out into the forest where the path towards PLACENAME begins.");
-    printWithDelay("The path winds and bends when suddenly NAME trips and falls, feeling a net hoist them up into the air.");
-    printWithDelay("As PLACENAME cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the ...");   // <-- keep your original full line here
+    if (player.questProgress >= 3) {
+        cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
+        return;
+    }
+
+    if (player.questProgress == 0) {
+        printWithDelay(player.name + " arises from their slumber and ventures out into the forest where the path towards PLACENAME begins.");
+        printWithDelay("The path winds and bends when suddenly " + player.name + " trips and falls, feeling a net hoist them up into the air.");
+        printWithDelay("As " + player.name + " cuts themselves free, they see a group of goblins surrounding them. It's time to put their skills to the ...");
+        player.questProgress = 1;
+        if (!saveGame(player)) {
+            cout << "Could not save quest progress." << endl;
+        }
+    }
 
     char retry;
     do {
@@ -94,6 +132,10 @@ void startQuest1(Character& player) {
             cout << "The wind has been taken from the goblins and PLACENAME has emerged victorious." << endl;
             cout << "The forest still calls out your name. Continue forward brave traveller!" << endl;
             cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
+            player.questProgress = 3;
+            if (!saveGame(player)) {
+                cout << "Could not save quest progress." << endl;
+            }
             // gainXp(player, 50);          // quest reward goes here
             // startQuest2(player);         // uncomment once quest 2 is written
         }
@@ -103,6 +145,13 @@ void startQuest1(Character& player) {
             }
             cout << "Retry? (Y/N)" << endl;
             cin >> retry;
+            if (!cin) {
+                cin.clear();
+                if (cin.eof()) {
+                    cout << "Input closed. Ending the quest." << endl;
+                    break;
+                }
+            }
             if (retry == 'Y' || retry == 'y') {
                 player.hp = player.maxHp;   // a retry starts at full health
             }
@@ -119,8 +168,15 @@ void startQuest2() {
 // ---------- main ----------
 
 int main() {
-    if (!loadMoves()) {
-        cout << "Could not load moves.txt" << endl;
+    namespace fs = filesystem;
+
+    fs::path movesFile = fs::current_path() / "moves.txt";
+    if (!fs::exists(movesFile)) {
+        movesFile = fs::absolute("moves.txt");
+    }
+
+    if (!loadMoves(movesFile.string())) {
+        cout << "Could not find moves.txt." << endl;
         return 1;
     }
 
@@ -128,22 +184,88 @@ int main() {
 
     cout << "Welcome to Marc's Magic Adventure!" << endl;
 
+    Character player;
+    bool loadedSave = false;
+
     do {
-        cout << "If you are ready, type 1 to Start." << endl;
+        cout << "1) New game" << endl;
+        cout << "2) Load saved game" << endl;
         cin >> start;
 
-        if (start != 1) {
+        if (!cin) {
+            if (cin.eof()) {
+                cout << "Input closed. Exiting." << endl;
+                return 0;
+            }
             cin.clear();                 // recovers if letters were typed
             cin.ignore(1000, '\n');
             cout << "Invalid choice. Please try again." << endl;
+            continue;
         }
-    } while (start != 1);
 
-    string playerName;
-    cout << "Enter your name: ";
-    cin >> playerName;
+        if (start == 2) {
+            loadedSave = loadGame(player);
+            if (!loadedSave) {
+                cout << "No valid character.txt save was found." << endl;
+                cout << "Please choose 1 to start a new game." << endl;
+                start = 0;               // stay in the menu
+            }
+        }
+    } while (start != 1 && start != 2);
 
-    Character player = createCharacter(playerName, 100, 50);
+    if (start == 1) {
+        string playerName;
+        cout << "Enter your name: ";
+        cin >> playerName;
+        if (!cin) {
+            cout << "Input closed. Exiting." << endl;
+            return 0;
+        }
+
+        vector<Character> classes = getClasses();
+        int classCount = (int)classes.size();
+        int choice = 0;
+
+        do {
+            cout << endl << "Choose your class:" << endl;
+            for (int i = 0; i < classCount; i++) {
+                const Character& c = classes[i];
+                cout << i + 1 << ") " << c.className
+                     << " (HP " << c.maxHp
+                     << ", MP " << c.maxMp
+                     << ", attack x" << c.attack
+                     << ", magic x" << c.magic_attack
+                     << ", defence x" << c.defence << ")" << endl;
+            }
+            cout << "> ";
+            cin >> choice;
+
+            if (!cin) {
+                if (cin.eof()) {
+                    cout << "Input closed. Exiting." << endl;
+                    return 0;
+                }
+                cin.clear();
+                cin.ignore(1000, '\n');
+                choice = 0;
+            }
+            if (choice < 1 || choice > classCount) {
+                cout << "Invalid choice. Please try again." << endl;
+            }
+        } while (choice < 1 || choice > classCount);
+
+        player = classes[choice - 1];    // copy the chosen class
+        player.name = playerName;
+        printStats(player);
+
+        if (!saveGame(player)) {
+            cout << "Could not create character.txt." << endl;
+        } else {
+            cout << "New save created: character.txt" << endl;
+        }
+    } else if (!loadedSave) {
+        return 0;
+    }
 
     printWithDelay("Loading...");
     startQuest1(player);

@@ -5,11 +5,15 @@ using namespace std;
 class Character {
 public:
     string name;
+    string className;
     int level;
     int hp;
     int maxHp;
     int Mp;
     int maxMp;
+    double attack; //physical attack multiplier
+    double magic_attack; //magical attack multiplier
+    double defence; //defense multiplier
     int xp;
     int xpToNextLevel;
     int gold;
@@ -17,12 +21,15 @@ public:
     int Move_2;
     int Move_3;
     int Move_4;
+    int questProgress;
 };
 //RNG
 int randomInt(int min, int max);
 
 //Checking
 Character createCharacter(const std::string& name, int hp, int mp);
+Character createCharacter(const std::string& name, int hp, int mp,
+                          double attack, double magic_attack, double defence);
 
 // OLD (attack/defense version)
 // Character createCharacter(const std::string& name, int hp, int attack, int defense);
