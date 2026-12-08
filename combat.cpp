@@ -117,17 +117,9 @@ bool fight(Character& player, Enemy& enemy) {
         }
 
         // ---- enemy's turn ----
-        int hpBefore = player.hp;
-        enemy.takeTurn(player);            // the enemy picks a random move
-        int hpLost = hpBefore - player.hp;
-
-        if (hpLost > 0 && playerShield > 0) {
-            int blocked = playerShield;
-            if (blocked > hpLost) {
-                blocked = hpLost;
-            }
-            player.hp += blocked;          // gives the blocked damage back before any check whether player is alive is done
-            cout <<  blocked << " damage blocked." << endl;
+        int blocked = enemy.takeTurn(player, playerShield);
+        if (blocked > 0) {
+            cout << blocked << " damage blocked." << endl;
         }
         playerShield = 0;                  // resets shield
     }
