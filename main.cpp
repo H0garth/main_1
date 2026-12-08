@@ -192,7 +192,7 @@ void startQuest5(Character& player){
        char retry;
         do {
             retry = 'N';
-        printWithDelay("QUEST 5 - FINAL BATTLE - CLOUD QUEEN - START!");
+        printWithDelay("QUEST 5 - FINAL BATTLE - THE MOON - START!");
         Enemy Moon = makeMoon();
          if (fight(player, Moon)) {
             gainXp(player, 1000);
@@ -247,7 +247,6 @@ void startQuest4(Character& player){
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
-            // gainXp(player, 50);          // quest reward goes here
             cout << "The player gained 500Xp" << endl;
             gainXp(player, 500);          // quest reward goes here
            
@@ -293,7 +292,6 @@ void finishQuest3(Character& player){
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
-            // gainXp(player, 50);          // quest reward goes here
             cout << "The player gained 250Xp" << endl;
             gainXp(player, 250);          // quest reward goes here
            
@@ -333,7 +331,7 @@ void startQuest3(Character& player){
 void startQuest2(Character& player){
     int caveorforest = 0;
     
-    printWithDelay("The wind has been taken from the goblins and" + player.name + "has emerged victorious.");
+    printWithDelay("The wind has been taken from the goblins and " + player.name + " has emerged victorious.");
     printWithDelay("The forest still calls out your name. Continue forward brave traveller!");
     printWithDelay(player.name + " recovers from the victory, and proceeds where they were going. ");
     cout<<"A sign appears, diverging two paths before " + player.name + ", will they turn Left(1) into a cave or Right(2) deeper into the forest?" << endl;
