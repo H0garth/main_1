@@ -8,7 +8,6 @@
 #include "rpg.hpp"
 #include "Moves.hpp"
 #include "Enemy.hpp"
-#include "Enemy.cpp"
 #include "combat.hpp"
 #include "save.h"
 using namespace std;
@@ -52,7 +51,7 @@ Character createCharacter(const string& className, int hp, int mp,
     return c;
 }
 
-// The classes the player can pick from. Change the numbers here to balance them.
+// The classes the player can pick from
 vector<Character> getClasses() {
     //                                 name       hp   mp  atk  magic  def
     Character fighter = createCharacter("Fighter", 130, 30, 1.0, 0.5, 1.5);
@@ -85,12 +84,17 @@ void printStats(const Character& c) {
 // ---------- levels ----------
 
 void levelUp(Character& c) {
+    cout << "level up"<< endl;
     c.level++;
     c.xpToNextLevel = c.xpToNextLevel + 50;
     c.maxHp += 10;
     c.maxMp += 5;
     c.hp = c.maxHp;
-    c.Mp = c.maxMp;
+    c.Mp = c.maxMp; 
+    c.attack += 0.2;
+    c.defence +=0.2;
+    c.magic_attack += 0.2 ;           // stat increase on level up
+    printStats(c);
 }
 
 bool gainXp(Character& c, int amount) {
@@ -136,7 +140,8 @@ void startQuest1(Character& player) {
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
-            // gainXp(player, 50);          // quest reward goes here
+            cout << "The player gained 100Xp" << endl;
+            gainXp(player, 100);          // quest reward goes here
             // startQuest2(player);         // uncomment once quest 2 is written
         }
         else {
