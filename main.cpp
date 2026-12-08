@@ -218,7 +218,6 @@ void startQuest2(Character& player){
 
 void startQuest1(Character& player) {
     if (player.questProgress >= 3) {
-        cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
         return;
     }
 
