@@ -369,10 +369,10 @@ void startQuest1(Character& player) {
                 cout << "Could not save quest progress." << endl;
             }
             // gainXp(player, 50);          // quest reward goes here
-            startQuest2(player);         // uncomment once quest 2 is written
+           
             cout << "The player gained 100Xp" << endl;
             gainXp(player, 100);          // quest reward goes here
-            // startQuest2(player);         // uncomment once quest 2 is written
+            startQuest2(player);         // uncomment once quest 2 is written
         }
         else {
             if (!isAlive(player)) {
@@ -506,3 +506,5 @@ int main() {
 
     return 0;
 }
+
+

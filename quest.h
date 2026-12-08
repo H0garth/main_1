@@ -8,6 +8,8 @@ void printWithDelay(const string& message) {
     this_thread::sleep_for(chrono::seconds(5));
 }
 
+void startQuest3(Character& player);
+
 // ---------- quest 2 progression ----------
 void LeftForest(Character& player){
         printWithDelay(player.name + " ventures Left, and follows the light deep within the cave. A lit tourch reveals a stronghold door which appears before " + player.name);
@@ -31,7 +33,7 @@ void LeftForest(Character& player){
         }
         else {
             if (!isAlive(player)) {
-                cout << "The Golems have proven to be too much for " << player.name << "and they have been defeated." << endl;
+                cout << "The Golems have proven to be too much for " << player.name << " and they have been defeated." << endl;
             }
             cout << "Retry? (Y/N)" << endl;
             cin >> retry;
