@@ -11,10 +11,12 @@ Use this to build,:
 ```
 g++.exe -std=c++17 .\main.cpp .\combat.cpp .\Enemy.cpp .\Moves.cpp .\save.cpp .\shop.cpp .\cave.cpp -o .\game.exe
 ```powershell
-```
 
 ```
+
+
 then use: 
+
 ```
 .\game.exe
 ```
