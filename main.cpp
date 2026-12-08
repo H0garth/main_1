@@ -1,6 +1,7 @@
 #include <iostream>
 #include <random>
 #include <chrono>
+#include <cstdlib>
 #include <thread>
 #include <fstream>
 #include <filesystem>
@@ -178,6 +179,7 @@ void finale(Character& player){
     printWithDelay("Wake up!");
     printWithDelay("It's time to go to your Analogue Electronics Lab!");
     printWithDelay("The End! Thank you for playing!");
+    exit(EXIT_SUCCESS);
 }
 
 void startQuest5(Character& player){
