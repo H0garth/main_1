@@ -237,8 +237,9 @@ void startQuest4(Character& player){
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
-            // gainXp(player, 50);          // quest reward goes here
             cout << "The player gained 500Xp" << endl;
+            gainXp(player, 500);          // quest reward goes here
+           
            
             startQuest5(player); // start quest 4
         }
@@ -281,9 +282,10 @@ void finishQuest3(Character& player){
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
-            // gainXp(player, 50);          // quest reward goes here
-            cout << "The player gained 250Xp" << endl;
-                    // quest reward goes here
+             cout << "The player gained 250Xp" << endl;
+             gainXp(player, 250);          // quest reward goes here
+            
+            
            
             startQuest4(player); // start quest 4
 
