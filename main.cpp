@@ -1,6 +1,7 @@
 #include <iostream>
 #include <random>
 #include <chrono>
+#include <cstdlib>
 #include <thread>
 #include <fstream>
 #include <filesystem>
@@ -13,13 +14,9 @@
 #include "save.h"
 #include "shop.hpp"
 #include "cave.hpp"
-
-bool gainXp(Character& c, int amount);
-bool isAlive(const Character& c);
-void startQuest3(Character& player);
-
 #include "quest.h"
 using namespace std;
+
 // ---------- helpers ----------
 
 int randomInt(int min, int max) {
@@ -116,12 +113,25 @@ void finishQuest3(Character& player);
 
 void town(Character& player) {
     const vector<string> dialogues = {
-        "The town square is full of people going about their business.",
+    "The town square is full of people going about their business.",
         "A big windmill looms over the town, adorned with lovely flowers at its base.",
         "You hear music coming from the inn and laughter from the public house.",
-        "You see a chimpanzee in a cage with the sign 'Magic Chimp' above it.",
-        "A wise old man offers you two sweets, one red and one blue."
+        "You see a chimpanzee in a cage with the sign 'Magic Chimp' above it. You wonder why a chimpanzee is in a fantasy game.",
+        "A wise old man approaches you 'You, listen closely, look at my hands.' he stretches out his palms to show two pill shaped objects, one red one blue. He eats both and smiles at you. 'I love sweets.' ",
+        "A balding man comes over to you and says, 'I was on my way down here, I stopped at a treasure store. I’m waiting in line to pay and the guy in front of me puts down a dozen newt eyes, two big bags of frog toes, one of those cheap-o one-gallon bottles of the generic brand hemlock and a nasty rotting dragon eyelid. He turns to the clerk and says to him 'my girlfriend just had an operation; she can only eat certain things.' I look at him and I go 'yeah right, what did she have a cauldron transplant?' ' he waits for you to laugh, but you don't. ",
+        "A man comes over to you while you're checking out the town. He shows you a little parchment paper he's been writing on 'this is the king of the trolls, his name is ZugZug'. He gives you a big grin. His caretaker swiftly takes him away from you. 'Come along now, Jesse.' She then turns to you: 'He's gone senile' She says, 'He just turned 25'.",
+        "You enter the tavern and meet a man with a beard. He has a cage with a skinny, pale man inside. He says 'This here is my baby brother, I'm takin' him up t' Californy and chargin' folks a nickel to look at 'im.'. Does California exist in this world?",
+        "You trip and fall on the cobblestone. Everyone thinks you're a loser.",
+        "The sun is shining beautifully through the trees.",
+        "You walk down the Wizard's Alley and see the young apprentices smoking pipes behind the shops. You wonder if they are allowed to do that. Just then their headmaster appears and shoots a fireball at them. They scatter and run away. You do too.",
     };
+
+    // Deal from a shuffled set so every town description is used equally
+    // before a new cycle begins.
+    vector<int> remainingDialogues;
+    for (int i = 0; i < static_cast<int>(dialogues.size()); ++i) {
+        remainingDialogues.push_back(i);
+    }
 
     int choice = 0;
     while (true) {
@@ -170,6 +180,7 @@ void finale(Character& player){
     printWithDelay("Wake up!");
     printWithDelay("It's time to go to your Analogue Electronics Lab!");
     printWithDelay("The End! Thank you for playing!");
+    exit(EXIT_SUCCESS);
 }
 
 void startQuest5(Character& player){
@@ -184,10 +195,10 @@ void startQuest5(Character& player){
        char retry;
         do {
             retry = 'N';
-        printWithDelay("QUEST 5 - FINAL BATTLE - CLOUD QUEEN - START!");
+        printWithDelay("QUEST 5 - FINAL BATTLE - THE MOON - START!");
         Enemy Moon = makeMoon();
          if (fight(player, Moon)) {
-            gainXp(player, 1000); 
+            gainXp(player, 1000);
             player.questProgress = 5;
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
@@ -233,14 +244,14 @@ void startQuest4(Character& player){
         printWithDelay("QUEST 4 BATTLE - CLOUD QUEEN - START!");
         Enemy Queen = makeQueen();
          if (fight(player, Queen)) {
-            gainXp(player, 500); 
+            gainXp(player, 500);
+            startQuest5(player); // start quest 4
             player.questProgress = 5;
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
             cout << "The player gained 500Xp" << endl;
             gainXp(player, 500);          // quest reward goes here
-           
            
             startQuest5(player); // start quest 4
         }
@@ -278,15 +289,14 @@ void finishQuest3(Character& player){
         printWithDelay("QUEST 3 BATTLE - CLOUD KNIGHT - START!");
         Enemy Knight = makeKnight();
          if (fight(player, Knight)) {
-            gainXp(player, 250); 
+            gainXp(player, 250);
+            startQuest4(player); // start quest 4
             player.questProgress = 4;
             if (!saveGame(player)) {
                 cout << "Could not save quest progress." << endl;
             }
-             cout << "The player gained 250Xp" << endl;
-             gainXp(player, 250);          // quest reward goes here
-            
-            
+            cout << "The player gained 250Xp" << endl;
+            gainXp(player, 250);          // quest reward goes here
            
             startQuest4(player); // start quest 4
 
@@ -315,15 +325,16 @@ void finishQuest3(Character& player){
 void startQuest3(Character& player){
     printWithDelay("The life has been taken from the foe and " + player.name + " has emerged victorious.");
     printWithDelay("The forest still calls out your name. Continue forward brave traveller!");
-    printWithDelay("QUEST 2 COMPLETE");
-    printWithDelay(player.name + " finds a portal appearing below their feet, sucking them in through a vortex of time!");
+    printWithDelay("QUEST 2 - {PIXIE/GOLEM} BATTLE COMPLETE");
+    printWithDelay( player.name + " finds a portal appearing below their feet, sucking them in through a vortex of time! ");
     town(player);
+
 }
 
 void startQuest2(Character& player){
     int caveorforest = 0;
     
-    printWithDelay("The wind has been taken from the goblins and" + player.name + "has emerged victorious.");
+    printWithDelay("The wind has been taken from the goblins and " + player.name + " has emerged victorious.");
     printWithDelay("The forest still calls out your name. Continue forward brave traveller!");
     printWithDelay(player.name + " recovers from the victory, and proceeds where they were going. ");
     cout<<"A sign appears, diverging two paths before " + player.name + ", will they turn Left(1) into a cave or Right(2) deeper into the forest?" << endl;
@@ -341,7 +352,7 @@ void startQuest2(Character& player){
 
 void startQuest1(Character& player) {
     if (player.questProgress >= 3) {
-        cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
+        town(player);
         return;
     }
 
@@ -362,7 +373,7 @@ void startQuest1(Character& player) {
         Enemy goblin = makeGoblin();
 
         if (fight(player, goblin)) {
-            cout << "The wind has been taken from the goblins and PLACENAME has emerged victorious." << endl;
+            cout << "The wind has been taken from the goblins and" << player.name << " has emerged victorious." << endl;
             cout << "The forest still calls out your name. Continue forward brave traveller!" << endl;
             cout << "QUEST 1 - Goblin Ambush COMPLETE" << endl;
             player.questProgress = 3;
@@ -370,14 +381,14 @@ void startQuest1(Character& player) {
                 cout << "Could not save quest progress." << endl;
             }
             // gainXp(player, 50);          // quest reward goes here
-           
+            startQuest2(player);         // uncomment once quest 2 is written
             cout << "The player gained 100Xp" << endl;
             gainXp(player, 100);          // quest reward goes here
-            startQuest2(player);         // uncomment once quest 2 is written
+            // startQuest2(player);         // uncomment once quest 2 is written
         }
         else {
             if (!isAlive(player)) {
-                cout << "The goblins have proven to be too much for PLACENAME and they have been defeated." << endl;
+                cout << "The goblins have proven to be too much for " << player.name << " and they have been defeated." << endl;
             }
             cout << "Retry? (Y/N)" << endl;
             cin >> retry;
@@ -507,5 +518,3 @@ int main() {
 
     return 0;
 }
-
-
