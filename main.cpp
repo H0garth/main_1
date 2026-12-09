@@ -64,6 +64,7 @@ vector<Character> getClasses() {
     // the mage swaps Heavy strike for Fireball
     mage.Move_3 = 3;    // Deflecting blow
     mage.Move_4 = 4;    // Fireball
+    rogue.Move_4 = 6;
 
     return { fighter, rogue, mage };
 }

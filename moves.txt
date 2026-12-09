@@ -3,3 +3,7 @@ Defend 0 0 5 0
 Heavy_strike 10 5 0 0
 Deflecting_blow 5 5 5 0
 Fireball 15 10 0 1
+Flawless_defence 0 15 999 0
+Instant_Kill 999 0 0 0
+Sneak_attack 20 20 0 0
+ 
